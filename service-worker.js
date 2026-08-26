@@ -1,4 +1,4 @@
-const CACHE_NAME = "lesson-calendar-v3";
+const CACHE_NAME = "lesson-calendar-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
