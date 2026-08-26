@@ -856,3 +856,111 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
 .german-sentence-helper.is-complete {
   box-shadow: 0 0 18px rgba(92, 116, 255, 0.30), 0 0 30px rgba(143, 91, 255, 0.16);
 }
+
+/* Tablet/mobile: preserve the desktop design while allowing natural vertical flow. */
+@media (max-width: 1024px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-shell,
+  .app-shell:has(.weather-screen.screen--active),
+  .app-shell:has(.mood-screen.screen--active) {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    align-items: flex-start;
+  }
+
+  .screen,
+  .slide,
+  .app-screen {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .screen.screen--active {
+    position: relative;
+  }
+
+  .mood-screen {
+    padding-top: 82px;
+    padding-bottom: 32px;
+    justify-content: flex-start;
+  }
+
+  .mood-content {
+    width: 100%;
+    max-height: none;
+    transform: none;
+  }
+
+  #mood-screen .mood-content h1 {
+    margin-bottom: 28px;
+  }
+
+  .mood-grid {
+    height: auto;
+    grid-template-rows: repeat(2, minmax(180px, auto));
+    gap: 18px 12px;
+  }
+
+  .mood-option {
+    height: auto;
+    min-height: 180px;
+    padding: 16px 12px 14px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mood-character {
+    flex: 1 1 auto;
+    min-height: 105px;
+  }
+
+  .mood-character img {
+    width: auto;
+    height: clamp(105px, 13vw, 145px);
+    max-width: 80%;
+    max-height: none;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .mood-label {
+    position: static;
+    margin-top: 8px;
+    line-height: 1.2;
+  }
+
+  .readiness-section {
+    margin-top: 30px;
+    padding-top: 18px;
+  }
+
+  .readiness-section h2 {
+    margin-bottom: 20px;
+  }
+
+  .readiness-options {
+    margin-top: 0;
+  }
+
+  .readiness-option {
+    min-height: 140px;
+    padding-top: 22px;
+    padding-bottom: 20px;
+  }
+
+  .mood-navigation {
+    position: static;
+    width: 100%;
+    margin-top: 28px;
+    min-height: 50px;
+  }
+}
