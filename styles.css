@@ -858,7 +858,7 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
 }
 
 /* Tablet/mobile: preserve the desktop design while allowing natural vertical flow. */
-@media (max-width: 1024px) {
+@media (max-width: 1366px) and (pointer: coarse) {
   html,
   body {
     height: auto;
