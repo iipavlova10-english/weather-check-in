@@ -83,15 +83,4 @@ b.restart.onclick=()=>{Object.assign(state,{currentScreen:1,weather:null,selecte
 $$("#language-switcher button").forEach(x=>x.onclick=()=>{if(x.dataset.language!==state.language){state.language=x.dataset.language;applyLanguage()}});
 
 function initializeMagicCursorTrail(){const layer=$("#magic-cursor-layer");if(!layer||matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(pointer: coarse)").matches)return;let last=0;const colors=["#fff","#dff6ff","#c9d7ff","#dfc9ff","#ffd6f2"];function make(x,y){const p=document.createElement("i");p.className=`magic-cursor-particle magic-cursor-${Math.random()<.85?"dot":"spark"}`;p.style.left=`${x}px`;p.style.top=`${y}px`;p.style.setProperty("--magic-size",`${2+Math.random()*4}px`);p.style.setProperty("--magic-color",colors[Math.floor(Math.random()*colors.length)]);p.style.setProperty("--magic-life",`${450+Math.random()*300}ms`);p.style.setProperty("--magic-drift-x",`${-5+Math.random()*10}px`);p.style.setProperty("--magic-drift-y",`${-5-Math.random()*10}px`);p.onanimationend=()=>p.remove();layer.append(p)}addEventListener("pointermove",e=>{if(e.timeStamp-last>30){make(e.clientX,e.clientY);last=e.timeStamp}},{passive:true})}
-function updateViewportDebugBadge(){
-  const badge=$("#viewport-debug-badge");
-  if(!badge)return;
-  const coarse=matchMedia("(pointer: coarse)").matches;
-  const landscape=matchMedia("(orientation: landscape)").matches;
-  badge.hidden=!(navigator.maxTouchPoints>0||coarse||window.innerWidth<=720);
-  badge.textContent=`${window.innerWidth} × ${window.innerHeight}\nDPR: ${window.devicePixelRatio}\ncoarse: ${coarse}\nlandscape: ${landscape}`;
-}
-addEventListener("resize",updateViewportDebugBadge,{passive:true});
-addEventListener("orientationchange",updateViewportDebugBadge,{passive:true});
-
-applyLanguage();initializeMagicCursorTrail();updateViewportDebugBadge();
+applyLanguage();initializeMagicCursorTrail();
