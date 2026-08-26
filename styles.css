@@ -861,27 +861,27 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
 @media (max-width: 1366px) and (pointer: coarse) {
   html,
   body {
-    height: auto;
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
   }
 
   .app-shell,
   .app-shell:has(.weather-screen.screen--active),
   .app-shell:has(.mood-screen.screen--active) {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
     align-items: flex-start;
   }
 
   .screen,
   .slide,
   .app-screen {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
   }
 
   .screen.screen--active {
@@ -896,7 +896,7 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
 
   .mood-content {
     width: 100%;
-    max-height: none;
+    max-height: none !important;
     transform: none;
   }
 
@@ -905,14 +905,14 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
   }
 
   .mood-grid {
-    height: auto;
-    grid-template-rows: repeat(2, minmax(180px, auto));
+    height: auto !important;
+    grid-template-rows: repeat(2, minmax(180px, auto)) !important;
     gap: 18px 12px;
   }
 
   .mood-option {
-    height: auto;
-    min-height: 180px;
+    height: auto !important;
+    min-height: 180px !important;
     padding: 16px 12px 14px;
     justify-content: space-between;
     gap: 8px;
@@ -927,13 +927,13 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
     width: auto;
     height: clamp(105px, 13vw, 145px);
     max-width: 80%;
-    max-height: none;
+    max-height: none !important;
     object-fit: contain;
     margin: 0 auto;
   }
 
   .mood-label {
-    position: static;
+    position: static !important;
     margin-top: 8px;
     line-height: 1.2;
   }
@@ -958,7 +958,7 @@ body,.app-shell,.app-shell:has(.weather-screen.screen--active),.app-shell:has(.m
   }
 
   .mood-navigation {
-    position: static;
+    position: static !important;
     width: 100%;
     margin-top: 28px;
     min-height: 50px;
