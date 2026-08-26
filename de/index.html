@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Check-In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <div class="ambient" aria-hidden="true">
+      <span class="arch arch-one"></span><span class="arch arch-two"></span>
+      <span class="light-orb"></span>
+    </div>
+
+    <div class="progress" id="progress" aria-label="Step 1 of 6">
+      <span id="progress-count">1 / 6</span><span class="progress-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <section class="weather-screen screen" id="weather-screen" aria-labelledby="weather-title" aria-hidden="true" inert>
+      <div class="weather-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 id="weather-title">Wie ist das Wetter heute?</h1>
+      <p class="de-speaking-helper" id="weather-helper">Heute ist es ...</p>
+      <div class="weather-grid" role="group" aria-label="Choose today's weather">
+
+        <button class="weather-option" type="button" data-weather="sunny" aria-pressed="false">
+          <span class="glass-sphere sunny-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><radialGradient id="sunGold" cx="35%" cy="28%"><stop stop-color="#fff7b8"/><stop offset=".38" stop-color="#ffd55f"/><stop offset="1" stop-color="#eaa52b"/></radialGradient><filter id="sunBlur"><feGaussianBlur stdDeviation="8"/></filter><filter id="sunShadow"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#9d6c1f" flood-opacity=".28"/></filter></defs>
+              <circle cx="90" cy="84" r="50" fill="#ffd65d" opacity=".26" filter="url(#sunBlur)"/>
+              <g filter="url(#sunShadow)"><circle cx="90" cy="86" r="48" fill="url(#sunGold)"/><circle cx="90" cy="86" r="41" fill="none" stroke="#ffe88a" stroke-width="2" opacity=".6"/><ellipse cx="73" cy="68" rx="13" ry="9" fill="#fff" opacity=".48"/></g>
+              <g fill="#fff" opacity=".76" filter="url(#sunShadow)"><ellipse cx="37" cy="120" rx="24" ry="9"/><circle cx="29" cy="115" r="10"/><circle cx="43" cy="113" r="13"/><ellipse cx="144" cy="126" rx="20" ry="8"/><circle cx="137" cy="121" r="9"/><circle cx="150" cy="120" r="11"/></g>
+            </svg>
+          </span><span class="weather-label">Sunny</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="partly-cloudy" aria-pressed="false">
+          <span class="glass-sphere partly-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><radialGradient id="partSun" cx="32%" cy="25%"><stop stop-color="#fff5a9"/><stop offset=".45" stop-color="#ffd05c"/><stop offset="1" stop-color="#eaa22a"/></radialGradient><linearGradient id="partCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eef2ef"/><stop offset="1" stop-color="#b8c9ce"/></linearGradient><filter id="partShadow"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#516976" flood-opacity=".28"/></filter><filter id="partGlow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+              <circle cx="68" cy="68" r="42" fill="#ffe17a" opacity=".25" filter="url(#partGlow)"/><circle cx="68" cy="68" r="32" fill="url(#partSun)"/><ellipse cx="57" cy="57" rx="9" ry="6" fill="#fff" opacity=".5"/>
+              <g fill="url(#partCloud)" filter="url(#partShadow)"><ellipse cx="103" cy="118" rx="58" ry="25"/><circle cx="69" cy="108" r="24"/><circle cx="100" cy="91" r="34"/><circle cx="136" cy="109" r="27"/></g>
+              <ellipse cx="104" cy="125" rx="44" ry="10" fill="#aabdc5" opacity=".25"/>
+            </svg>
+          </span><span class="weather-label">Partly cloudy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="cloudy" aria-pressed="false">
+          <span class="glass-sphere cloudy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="cloudBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fbfc"/><stop offset="1" stop-color="#aebdc5"/></linearGradient><linearGradient id="cloudFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e8edef"/><stop offset="1" stop-color="#98abb6"/></linearGradient><filter id="cloudDepth"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#4c6472" flood-opacity=".3"/></filter></defs>
+              <g fill="url(#cloudBack)" opacity=".78"><ellipse cx="68" cy="83" rx="48" ry="21"/><circle cx="42" cy="74" r="20"/><circle cx="70" cy="61" r="29"/><circle cx="101" cy="76" r="22"/></g>
+              <g fill="url(#cloudFront)" filter="url(#cloudDepth)"><ellipse cx="103" cy="123" rx="63" ry="26"/><circle cx="65" cy="111" r="27"/><circle cx="102" cy="92" r="38"/><circle cx="141" cy="111" r="29"/></g>
+              <ellipse cx="104" cy="131" rx="47" ry="10" fill="#8197a3" opacity=".2"/><path d="M55 107Q99 85 144 109" fill="none" stroke="#fff" stroke-width="5" opacity=".34" stroke-linecap="round"/>
+            </svg>
+          </span><span class="weather-label">Cloudy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="rainy" aria-pressed="false">
+          <span class="glass-sphere rainy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="rainCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce8ed"/><stop offset=".55" stop-color="#8ba8b7"/><stop offset="1" stop-color="#547488"/></linearGradient><linearGradient id="dropBlue"><stop stop-color="#a9e7ff"/><stop offset=".5" stop-color="#49a6d5"/><stop offset="1" stop-color="#23759f"/></linearGradient><filter id="rainDepth"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#355c72" flood-opacity=".35"/></filter></defs>
+              <ellipse cx="91" cy="148" rx="59" ry="12" fill="#78bddb" opacity=".45"/><ellipse cx="91" cy="146" rx="34" ry="5" fill="#dcf5ff" opacity=".75"/>
+              <g fill="url(#rainCloud)" filter="url(#rainDepth)"><ellipse cx="90" cy="76" rx="59" ry="25"/><circle cx="54" cy="67" r="24"/><circle cx="88" cy="48" r="35"/><circle cx="128" cy="66" r="28"/></g><path d="M49 71Q90 53 132 73" fill="none" stroke="#fff" stroke-width="5" opacity=".22" stroke-linecap="round"/>
+              <g fill="url(#dropBlue)" filter="url(#rainDepth)"><path d="M49 100q-10 17 0 22q11-5 0-22"/><path d="M78 94q-11 20 0 26q12-6 0-26"/><path d="M110 98q-10 18 0 23q11-5 0-23"/><path d="M138 94q-11 20 0 26q12-6 0-26"/></g>
+            </svg>
+          </span><span class="weather-label">Rainy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="stormy" aria-pressed="false">
+          <span class="glass-sphere stormy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="stormCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8e94ad"/><stop offset=".5" stop-color="#555c7b"/><stop offset="1" stop-color="#303750"/></linearGradient><linearGradient id="boltGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbd0"/><stop offset=".4" stop-color="#ffe55e"/><stop offset="1" stop-color="#f1a91f"/></linearGradient><filter id="stormDepth"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#252b45" flood-opacity=".45"/></filter><filter id="boltGlow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+              <ellipse cx="91" cy="151" rx="62" ry="10" fill="#6e7194" opacity=".32"/>
+              <g fill="url(#stormCloud)" filter="url(#stormDepth)"><ellipse cx="90" cy="69" rx="61" ry="26"/><circle cx="53" cy="61" r="25"/><circle cx="88" cy="42" r="36"/><circle cx="130" cy="60" r="29"/></g>
+              <path d="M96 75L73 113H91L80 151L127 99H105L119 75Z" fill="#ffe96b" opacity=".65" filter="url(#boltGlow)"/><path d="M96 75L73 113H91L80 151L127 99H105L119 75Z" fill="url(#boltGold)"/>
+              <g stroke="#6f9bd2" stroke-width="5" stroke-linecap="round"><path d="M43 99l-7 22"/><path d="M135 98l-7 23"/><path d="M153 91l-6 19"/></g>
+            </svg>
+          </span><span class="weather-label">Stormy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="snowy" aria-pressed="false">
+          <span class="glass-sphere snowy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="snowCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e8f2f6"/><stop offset="1" stop-color="#adc8d4"/></linearGradient><linearGradient id="snowLand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cce8f1"/></linearGradient><filter id="snowDepth"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#65899b" flood-opacity=".25"/></filter></defs>
+              <ellipse cx="91" cy="151" rx="64" ry="13" fill="url(#snowLand)" opacity=".46" filter="url(#snowDepth)"/>
+              <g fill="url(#snowCloud)" filter="url(#snowDepth)"><ellipse cx="91" cy="65" rx="55" ry="23"/><circle cx="58" cy="57" r="22"/><circle cx="89" cy="40" r="32"/><circle cx="127" cy="56" r="26"/></g>
+              <g stroke="#69afd0" stroke-width="3" stroke-linecap="round" filter="url(#snowDepth)"><path d="M50 94v25m-10-18l20 12m0-12l-20 12"/><path d="M91 88v29m-12-21l24 14m0-14l-24 14"/><path d="M135 94v25m-10-18l20 12m0-12l-20 12"/></g>
+            </svg>
+          </span><span class="weather-label">Snowy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="windy" aria-pressed="false">
+          <span class="glass-sphere windy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="windLand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9cd97"/><stop offset="1" stop-color="#698b60"/></linearGradient><linearGradient id="windLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9c46c"/><stop offset="1" stop-color="#3f7757"/></linearGradient><filter id="windDepth"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#42614a" flood-opacity=".28"/></filter></defs>
+              <g fill="none" stroke-linecap="round" filter="url(#windDepth)"><path d="M4 47Q48 17 98 42Q125 56 155 37" stroke="rgba(255,255,255,.9)" stroke-width="11"/><path d="M0 85Q47 53 100 78Q132 94 176 66" stroke="rgba(191,224,218,.88)" stroke-width="14"/><path d="M13 122Q54 95 99 116Q129 129 166 108" stroke="rgba(255,255,255,.72)" stroke-width="9"/></g>
+              <g fill="url(#windLeaf)" filter="url(#windDepth)"><path d="M43 25q21-12 27 7q-19 12-27-7"/><path d="M119 45q18-14 28 3q-16 14-28-3"/><path d="M63 86q19-10 26 7q-18 10-26-7"/><path d="M130 111q17-12 25 4q-15 12-25-4"/><path d="M30 126q15-11 23 3q-14 11-23-3"/></g>
+            </svg>
+          </span><span class="weather-label">Windy</span>
+        </button>
+
+        <button class="weather-option" type="button" data-weather="foggy" aria-pressed="false">
+          <span class="glass-sphere foggy-sphere">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <defs><linearGradient id="fogMountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebbb8"/><stop offset="1" stop-color="#718583"/></linearGradient><filter id="fogSoft"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="fogDepth"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#5d7472" flood-opacity=".22"/></filter></defs>
+              <g fill="#647a76" filter="url(#fogSoft)"><path d="M33 73l-19 57h38z" opacity=".3"/><path d="M63 53l-24 77h48z" opacity=".2"/><path d="M119 66l-22 68h44z" opacity=".27"/><path d="M151 50l-25 82h50z" opacity=".16"/></g>
+              <g fill="none" stroke-linecap="round" filter="url(#fogDepth)"><path d="M-12 57Q32 44 72 56T151 55T198 48" stroke="rgba(248,251,250,.66)" stroke-width="22"/><path d="M-12 89Q34 72 75 87T151 84T198 79" stroke="rgba(255,255,255,.9)" stroke-width="24"/><path d="M-12 121Q36 104 79 119T154 116T198 109" stroke="rgba(232,240,238,.88)" stroke-width="25"/><path d="M-12 151Q38 136 82 149T159 145T198 140" stroke="rgba(255,255,255,.76)" stroke-width="22"/></g>
+            </svg>
+          </span><span class="weather-label">Foggy</span>
+        </button>
+      </div>
+      <nav class="weather-navigation" aria-label="Weather screen navigation">
+        <button class="back-control" id="weather-back" type="button" style="position:relative;left:auto;right:auto;top:auto;bottom:auto;margin-right:auto;pointer-events:auto"><span aria-hidden="true">&larr;</span> Zurück</button>
+        <button class="nav-control next-control next-button" id="weather-next" type="button" hidden>Weiter <span aria-hidden="true">→</span></button>
+      </nav>
+    </section>
+
+    <section class="day-screen screen" id="day-screen" aria-labelledby="day-title" aria-hidden="true" inert>
+      <button class="back-control" id="day-back" type="button"><span aria-hidden="true">←</span> Zurück</button>
+      <h1 id="day-title">Welcher Wochentag ist heute?</h1>
+      <p class="de-speaking-helper" id="day-helper">Heute ist ...</p>
+      <div class="day-grid" role="group" aria-label="Choose today's day">
+        <button class="day-option monday" type="button" data-day="Monday" aria-pressed="false"><span class="day-orb"><span>Monday</span></span></button>
+        <button class="day-option tuesday" type="button" data-day="Tuesday" aria-pressed="false"><span class="day-orb"><span>Tuesday</span></span></button>
+        <button class="day-option wednesday" type="button" data-day="Wednesday" aria-pressed="false"><span class="day-orb"><span>Wednesday</span></span></button>
+        <button class="day-option thursday" type="button" data-day="Thursday" aria-pressed="false"><span class="day-orb"><span>Thursday</span></span></button>
+        <button class="day-option friday" type="button" data-day="Friday" aria-pressed="false"><span class="day-orb"><span>Friday</span></span></button>
+        <button class="day-option saturday" type="button" data-day="Saturday" aria-pressed="false"><span class="day-orb"><span>Saturday</span></span></button>
+        <button class="day-option sunday" type="button" data-day="Sunday" aria-pressed="false"><span class="day-orb"><span>Sunday</span></span></button>
+      </div>
+      <button class="nav-control next-control next-button" id="day-next" type="button" hidden>Weiter <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="month-screen screen" id="month-screen" aria-labelledby="month-title" aria-hidden="true" inert>
+      <h1 id="month-title">Welcher Monat ist es?</h1>
+      <p class="de-speaking-helper" id="month-helper">Es ist ...</p>
+      <div class="season-grid" role="group" aria-label="Choose the current month">
+        <section class="season-zone winter" aria-labelledby="winter-title">
+          <h2 id="winter-title">Winter</h2>
+          <div class="month-list">
+            <button class="month-option" type="button" data-month="December" aria-pressed="false"><span>December</span></button>
+            <button class="month-option" type="button" data-month="January" aria-pressed="false"><span>January</span></button>
+            <button class="month-option" type="button" data-month="February" aria-pressed="false"><span>February</span></button>
+          </div>
+        </section>
+        <section class="season-zone spring" aria-labelledby="spring-title">
+          <h2 id="spring-title">Spring</h2>
+          <div class="month-list">
+            <button class="month-option" type="button" data-month="March" aria-pressed="false"><span>March</span></button>
+            <button class="month-option" type="button" data-month="April" aria-pressed="false"><span>April</span></button>
+            <button class="month-option" type="button" data-month="May" aria-pressed="false"><span>May</span></button>
+          </div>
+        </section>
+        <section class="season-zone summer" aria-labelledby="summer-title">
+          <h2 id="summer-title">Summer</h2>
+          <div class="month-list">
+            <button class="month-option" type="button" data-month="June" aria-pressed="false"><span>June</span></button>
+            <button class="month-option" type="button" data-month="July" aria-pressed="false"><span>July</span></button>
+            <button class="month-option" type="button" data-month="August" aria-pressed="false"><span>August</span></button>
+          </div>
+        </section>
+        <section class="season-zone autumn" aria-labelledby="autumn-title">
+          <h2 id="autumn-title">Autumn</h2>
+          <div class="month-list">
+            <button class="month-option" type="button" data-month="September" aria-pressed="false"><span>September</span></button>
+            <button class="month-option" type="button" data-month="October" aria-pressed="false"><span>October</span></button>
+            <button class="month-option" type="button" data-month="November" aria-pressed="false"><span>November</span></button>
+          </div>
+        </section>
+      </div>
+      <nav class="month-navigation" aria-label="Month screen navigation">
+        <button class="back-control" id="month-back" type="button"><span aria-hidden="true">&larr;</span> Zurück</button>
+        <button class="nav-control next-control next-button" id="month-next" type="button" hidden>Weiter <span aria-hidden="true">&rarr;</span></button>
+      </nav>
+    </section>
+
+    <section class="date-screen screen" id="date-screen" aria-labelledby="date-title" aria-hidden="true" inert>
+      <h1 id="date-title">Welches Datum ist heute?</h1>
+      <p class="de-speaking-helper" id="date-helper">Heute ist der ...</p>
+      <div class="calendar-panel">
+        <h2 id="calendar-month"></h2>
+        <span class="month-accent" aria-hidden="true"></span>
+        <div class="date-grid" id="date-grid" role="group" aria-label="Choose today's date"></div>
+        <div class="preview-divider" aria-hidden="true"></div>
+        <div class="date-preview" id="date-preview" aria-live="polite" hidden>
+          <span class="preview-month" id="preview-month"></span>
+          <span class="preview-dot" aria-hidden="true"></span>
+          <span class="preview-date"><span id="preview-number"></span><sup id="preview-suffix"></sup></span>
+        </div>
+      </div>
+      <nav class="date-navigation" aria-label="Date screen navigation">
+        <button class="back-control" id="date-back" type="button"><span aria-hidden="true">&larr;</span> Zurück</button>
+        <button class="nav-control next-control next-button" id="date-next" type="button" hidden>Weiter <span aria-hidden="true">&rarr;</span></button>
+      </nav>
+    </section>
+
+    <section class="summary-screen screen" id="summary-screen" aria-labelledby="day-going-title" aria-hidden="true" inert>
+      <div class="day-going-content">
+        <h1 id="day-going-title">Wie läuft dein Tag?</h1>
+        <div class="day-going-grid" role="group" aria-label="Choose how your day is going">
+          <button class="day-going-option" type="button" data-day-going="great" aria-pressed="false"><span class="day-going-art day-going-art--great" aria-hidden="true"></span><span>Es ist ein toller Tag!</span></button>
+          <button class="day-going-option" type="button" data-day-going="good" aria-pressed="false"><span class="day-going-art day-going-art--good" aria-hidden="true"></span><span>Es ist ein guter Tag!</span></button>
+          <button class="day-going-option" type="button" data-day-going="busy" aria-pressed="false"><span class="day-going-art day-going-art--busy" aria-hidden="true"></span><span>Es ist ein stressiger Tag!</span></button>
+          <button class="day-going-option" type="button" data-day-going="relaxing" aria-pressed="false"><span class="day-going-art day-going-art--relaxing" aria-hidden="true"></span><span>Es ist ein entspannter Tag!</span></button>
+        </div>
+      </div>
+      <div class="summary-card" id="final-summary" hidden>
+        <div class="summary-sparkles" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="summary-kicker" id="summary-title">Heute ist</p>
+        <p class="summary-day" id="summary-day"></p>
+        <p class="summary-date">Der <span id="summary-number"></span><sup id="summary-suffix"></sup> <span id="summary-month"></span></p>
+        <p class="sr-only" id="spoken-date-helper"></p>
+        <div class="summary-divider" aria-hidden="true"></div>
+        <div class="summary-weather">
+          <img id="summary-weather-art" src="" alt="">
+          <div><p class="summary-weather-label">Das Wetter ist</p><strong class="summary-weather-value" id="summary-weather-label"></strong></div>
+        </div>
+        <p class="summary-day-going" id="summary-day-going"></p>
+      </div>
+      <nav class="summary-navigation" aria-label="Summary screen navigation">
+        <button class="back-control" id="summary-back" type="button"><span aria-hidden="true">&larr;</span> Zurück</button>
+        <button class="nav-control next-control next-button" id="day-going-next" type="button" hidden>Weiter <span aria-hidden="true">&rarr;</span></button>
+        <button class="start-again-button" id="start-again" type="button" hidden>Neu starten <span aria-hidden="true">&#8635;</span></button>
+      </nav>
+    </section>
+
+    <section class="mood-screen screen screen--active" id="mood-screen" aria-labelledby="mood-title">
+      <div class="mood-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mood-content" id="mood-content">
+        <h1 id="mood-title">Wie geht es dir heute?</h1>
+        <p class="de-speaking-helper" id="mood-helper">Mir geht es ... / Ich bin ...</p>
+        <div class="mood-grid" role="group" aria-label="Choose how you feel today">
+          <button class="mood-option great" type="button" data-mood="Great" aria-pressed="false"><span class="mood-character"><img src="assets/moods/great.png" alt=""></span><span class="mood-label">Great</span></button>
+          <button class="mood-option happy" type="button" data-mood="Happy" aria-pressed="false"><span class="mood-character"><img src="assets/moods/happy.png" alt=""></span><span class="mood-label">Happy</span></button>
+          <button class="mood-option excited" type="button" data-mood="Excited" aria-pressed="false"><span class="mood-character"><img src="assets/moods/excited.png" alt=""></span><span class="mood-label">Excited</span></button>
+          <button class="mood-option sleepy" type="button" data-mood="Sleepy" aria-pressed="false"><span class="mood-character"><img src="assets/moods/sleepy.png" alt=""></span><span class="mood-label">Sleepy</span></button>
+          <button class="mood-option okay" type="button" data-mood="Okay" aria-pressed="false"><span class="mood-character"><img src="assets/moods/okay.png" alt=""></span><span class="mood-label">Okay</span></button>
+          <button class="mood-option tired" type="button" data-mood="Tired" aria-pressed="false"><span class="mood-character"><img src="assets/moods/tired.png" alt=""></span><span class="mood-label">Tired</span></button>
+          <button class="mood-option sad" type="button" data-mood="Sad" aria-pressed="false"><span class="mood-character"><img src="assets/moods/sad.png" alt=""></span><span class="mood-label">Sad</span></button>
+          <button class="mood-option bored" type="button" data-mood="Bored" aria-pressed="false"><span class="mood-character"><img src="assets/moods/bored.png" alt=""></span><span class="mood-label">Bored</span></button>
+        </div>
+        <section class="readiness-section" aria-labelledby="readiness-title">
+          <h2 id="readiness-title">Worauf hast du heute Lust?</h2>
+          <div class="readiness-options" role="group" aria-label="Choose what you are ready for">
+            <button class="readiness-option learn" type="button" data-ready="learn" aria-pressed="false"><span class="readiness-icon"><i class="book-left"></i><i class="book-right"></i><i class="bulb"></i></span><span>Etwas Neues lernen</span></button>
+            <button class="readiness-option speak" type="button" data-ready="speak" aria-pressed="false"><span class="readiness-icon"><i class="speech-bubble"></i></span><span>Deutsch sprechen</span></button>
+            <button class="readiness-option practise" type="button" data-ready="practise" aria-pressed="false"><span class="readiness-icon"><i class="controller"><b></b><em></em></i></span><span>Spielen &amp; üben</span></button>
+            <button class="readiness-option best" type="button" data-ready="best" aria-pressed="false"><span class="readiness-icon"><i class="goal-target"><b></b></i></span><span>Mein Bestes geben</span></button>
+          </div>
+        </section>
+      </div>
+      <nav class="mood-navigation" id="mood-navigation" aria-label="Mood screen navigation">
+        <button class="nav-control next-control next-button" id="mood-done" type="button" style="margin-left:auto" hidden>Weiter <span aria-hidden="true">&rarr;</span></button>
+      </nav>
+    </section>
+  </main>
+  <div id="magic-cursor-layer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>

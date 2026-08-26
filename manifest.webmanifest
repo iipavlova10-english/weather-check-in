@@ -1,0 +1,18 @@
+{
+  "name": "Weather Check-In",
+  "short_name": "Check-In",
+  "description": "A bilingual daily lesson calendar and weather check-in.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/weather-scenes/sunny.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Local archive; the unpacked site files are committed directly.
+lesson-calendar.rar
+
+# Operating-system and editor metadata.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

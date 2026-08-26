@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+ <defs><linearGradient id="cloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e8f2f6"/><stop offset="1" stop-color="#aac5d1"/></linearGradient><linearGradient id="ice"><stop stop-color="#eaffff"/><stop offset=".5" stop-color="#8bd0ea"/><stop offset="1" stop-color="#438eb9"/></linearGradient><filter id="d" x="-45%" y="-45%" width="200%" height="230%"><feDropShadow dx="0" dy="11" stdDeviation="8" flood-color="#5c8497" flood-opacity=".28"/></filter><filter id="b"><feGaussianBlur stdDeviation="8"/></filter></defs>
+ <ellipse cx="120" cy="192" rx="72" ry="10" fill="#c8e9f3" opacity=".32" filter="url(#b)"/>
+ <g fill="url(#cloud)" filter="url(#d)"><ellipse cx="120" cy="76" rx="79" ry="31"/><circle cx="72" cy="67" r="32"/><circle cx="113" cy="41" r="47"/><circle cx="164" cy="64" r="39"/><circle cx="194" cy="80" r="25"/></g><path d="M60 70c40-29 96-31 145 11" fill="none" stroke="#fff" stroke-width="7" opacity=".38" stroke-linecap="round"/>
+ <g fill="none" stroke="url(#ice)" stroke-linecap="round" filter="url(#d)">
+  <g stroke-width="4" transform="translate(66 127)"><path d="M0-19V19M-16-10l32 20M16-10l-32 20"/><path d="M0-19l-5 6m5-6l5 6M0 19l-5-6m5 6l5-6"/></g>
+  <g stroke-width="5" transform="translate(122 145) scale(1.18)"><path d="M0-19V19M-16-10l32 20M16-10l-32 20"/><path d="M0-19l-5 6m5-6l5 6M0 19l-5-6m5 6l5-6"/></g>
+  <g stroke-width="3.5" transform="translate(177 124) scale(.85)"><path d="M0-19V19M-16-10l32 20M16-10l-32 20"/><path d="M0-19l-5 6m5-6l5 6M0 19l-5-6m5 6l5-6"/></g>
+ </g><g fill="#dff7ff"><circle cx="90" cy="177" r="4"/><circle cx="160" cy="172" r="3"/><circle cx="199" cy="151" r="3"/><circle cx="43" cy="157" r="2.5"/></g>
+</svg>
