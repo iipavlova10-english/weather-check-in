@@ -1,9 +1,14 @@
-const CACHE_NAME = "lesson-calendar-v5";
+const CACHE_PREFIX = "weather-check-in-";
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
+const LEGACY_CACHE_PREFIX = "lesson-calendar-";
+const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
+
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
+  "./service-worker.js",
   "./manifest.webmanifest",
   "./de/index.html",
   "./de/styles.css",
@@ -69,13 +74,21 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME && (key.startsWith(CACHE_PREFIX) || key.startsWith(LEGACY_CACHE_PREFIX)))
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -83,13 +96,22 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      caches.match(event.request)
+        .then(cached => cached || fetch(event.request))
+        .catch(() => caches.match(OFFLINE_URL))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       if (response.ok && new URL(event.request.url).origin === self.location.origin) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)));
       }
       return response;
-    }).catch(() => event.request.mode === "navigate" ? caches.match("./index.html") : Response.error()))
+    }))
   );
 });
